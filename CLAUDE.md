@@ -16,3 +16,7 @@ Conventions
 - Keep private API declarations isolated in one file (SpacesAPI.swift) with graceful fallback if they fail
 - Small focused files, no third-party dependencies
 - Explain any private-API usage and its macOS-version risk when touching it
+
+Build (no Xcode required)
+- `./scripts/build_app.sh` builds `build/SpaceOverlay.app` via SwiftPM + ad-hoc codesign; then `open build/SpaceOverlay.app`
+- Window-title lookup needs Screen Recording permission (menu bar item offers to request it); ad-hoc signing may require re-granting after rebuilds
