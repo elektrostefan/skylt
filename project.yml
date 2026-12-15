@@ -1,0 +1,26 @@
+name: SpaceOverlay
+options:
+  bundleIdPrefix: de.slashwhy
+  deploymentTarget:
+    macOS: "14.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+targets:
+  SpaceOverlay:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/SpaceOverlay
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.slashwhy.SpaceOverlay
+        PRODUCT_NAME: SpaceOverlay
+        INFOPLIST_FILE: Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: NO
+        COMBINE_HIDPI_IMAGES: YES

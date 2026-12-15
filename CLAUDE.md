@@ -20,3 +20,4 @@ Conventions
 Build (no Xcode required)
 - `./scripts/build_app.sh` builds `build/SpaceOverlay.app` via SwiftPM + ad-hoc codesign; then `open build/SpaceOverlay.app`
 - Window-title lookup needs Screen Recording permission (menu bar item offers to request it); ad-hoc signing may require re-granting after rebuilds
+- Xcode: open `SpaceOverlay.xcodeproj` (generated from `project.yml` via `xcodegen generate`; re-run after adding/removing files). `Resources/Info.plist` is hand-maintained — do not add an `info:` block to project.yml or XcodeGen will overwrite it and drop LSUIElement.
