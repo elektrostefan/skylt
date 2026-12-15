@@ -85,14 +85,41 @@ final class SettingsWindowController: NSWindowController, NSTableViewDataSource,
         append(WorktreeEntry(match: "", title: "", topic: "", colorHex: "#7F77DD"))
     }
 
-    @objc private func addFromCurrentWindow() {
-        guard let screen = NSScreen.main ?? NSScreen.screens.first,
-              let title = WindowTitleResolver.vsCodeWindowTitle(on: screen), !title.isEmpty else {
-            NSSound.beep()
+    @objc private func addFromCurrentWindow(_ sender: NSButton) {
+        guard WindowTitleResolver.hasScreenRecordingPermission else {
+            WindowTitleResolver.requestPermission()
+            alert("Screen Recording access needed",
+                  "SpaceOverlay reads VS Code window titles to know which worktree you're in. Allow it in System Settings → Privacy & Security → Screen & System Audio Recording, then quit and reopen SpaceOverlay.")
             return
         }
-        let name = WindowTitleResolver.worktreeName(fromTitle: title)
+        let names = Array(Set(WindowTitleResolver.allWindowTitles().map(WindowTitleResolver.worktreeName(fromTitle:)))).sorted()
+        switch names.count {
+        case 0:
+            alert("No VS Code window found", "Open VS Code and try again.")
+        case 1:
+            addWorktree(named: names[0])
+        default:
+            let menu = NSMenu()
+            for name in names {
+                let item = NSMenuItem(title: name, action: #selector(pickWorktree(_:)), keyEquivalent: "")
+                item.target = self
+                menu.addItem(item)
+            }
+            menu.popUp(positioning: nil, at: NSPoint(x: 0, y: sender.bounds.height), in: sender)
+        }
+    }
+
+    @objc private func pickWorktree(_ sender: NSMenuItem) { addWorktree(named: sender.title) }
+
+    private func addWorktree(named name: String) {
         append(WorktreeEntry(match: name, title: name, topic: "", colorHex: "#7F77DD"))
+    }
+
+    private func alert(_ title: String, _ text: String) {
+        let a = NSAlert()
+        a.messageText = title
+        a.informativeText = text
+        a.runModal()
     }
 
     @objc private func removeEntry() {

@@ -33,8 +33,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             }
             return
         }
-        // Empty title means Screen Recording permission is missing; the menu shows a hint.
-        guard !title.isEmpty else { return }
+        // Empty title means the window title is unreadable: Screen Recording permission is missing.
+        guard !title.isEmpty else {
+            let hint = WorktreeEntry(match: "", title: "Screen Recording access needed",
+                                     topic: "Grant it via the SpaceOverlay menu bar item, then relaunch the app.",
+                                     colorHex: "#A32D2D")
+            overlay.present(hint, on: change.screen, opacity: store.cardOpacity)
+            return
+        }
 
         let entry = store.lookup(windowTitle: title) ?? store.fallbackEntry(forWindowTitle: title)
         overlay.present(entry, on: change.screen, opacity: store.cardOpacity)
